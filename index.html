@@ -1,323 +1,495 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Rohans Web SmartFeatures</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8">
+<title>Rohans Web SmartFeatures</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <style>
-    /* RESET */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
-    /* BASE */
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #f3f4f6;
-      color: #111827;
-    }
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #F5F7FA;
+  color: #111827;
+  padding-bottom: 80px;
+}
 
-    /* HEADER */
-    .app-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 16px 20px;
-      background: #f3f4f6;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
+/* HEADER */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 20px;
+  background: #F5F7FA;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
 
-    .app-header h1 {
-      font-size: 1.2rem;
-      font-weight: 600;
-    }
+.app-header h1 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #3B82F6;
+}
 
-    #themeToggle {
-      border: none;
-      background: white;
-      border-radius: 999px;
-      padding: 6px 12px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
-      cursor: pointer;
-    }
+#themeToggle {
+  border: none;
+  background: white;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
 
-    /* DASHBOARD */
-    .dashboard {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      padding: 16px;
-    }
+/* DASHBOARD */
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  padding: 16px;
+}
 
-    /* CARD */
-    .card {
-      background: white;
-      border-radius: 18px;
-      padding: 16px;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
-    }
+@media (min-width: 768px) {
+  .dashboard {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
 
-    .card h2 {
-      font-size: 1rem;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
+/* CARD */
+.card {
+  background: white;
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
 
-    /* CLOCK */
-    .clock-time {
-      font-size: 2.4rem;
-      font-weight: 600;
-    }
+.card h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #3B82F6;
+}
 
-    .clock-date {
-      margin-top: 4px;
-      color: #6b7280;
-    }
+/* CLOCK */
+.clock-time {
+  font-size: 2.6rem;
+  font-weight: 700;
+}
 
-    /* TODO */
-    #todoForm {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
+.clock-date {
+  margin-top: 4px;
+  color: #6B7280;
+}
 
-    #todoInput {
-      flex: 1;
-      padding: 8px 10px;
-      border-radius: 999px;
-      border: 1px solid #d1d5db;
-      font-size: 0.9rem;
-    }
+/* CALENDAR */
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
 
-    #todoForm button {
-      border: none;
-      background: #3b82f6;
-      color: white;
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
+.calendar-header span {
+  font-weight: 600;
+}
 
-    #todoList {
-      list-style: none;
-    }
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  font-size: 0.75rem;
+}
 
-    #todoList li {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 6px 0;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.3);
-    }
+.calendar-grid div {
+  text-align: center;
+  padding: 4px 0;
+  border-radius: 8px;
+}
 
-    .todo-text.completed {
-      text-decoration: line-through;
-      color: #9ca3af;
-    }
+.calendar-day-name {
+  font-weight: 600;
+  color: #6B7280;
+}
 
-    /* BIRTHDAY */
-    .card-birthday label {
-      display: block;
-      font-size: 0.85rem;
-      margin-bottom: 4px;
-      color: #6b7280;
-    }
+.calendar-day-today {
+  background: #3B82F6;
+  color: white;
+}
 
-    #birthdayInput {
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: 12px;
-      border: 1px solid #d1d5db;
-      font-size: 0.9rem;
-      margin-bottom: 8px;
-    }
+/* TODO */
+#todoForm {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
 
-    #saveBirthday {
-      border: none;
-      background: #00c4b3;
-      color: white;
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
+#todoInput {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 999px;
+  border: 1px solid #D1D5DB;
+}
 
-    #birthdayStatus {
-      margin-top: 6px;
-      font-size: 0.85rem;
-      color: #6b7280;
-    }
+#todoForm button {
+  background: #3B82F6;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+}
 
-    /* NOTIFICATION BAR */
-    .notification-bar {
-      position: fixed;
-      bottom: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #00c4b3;
-      color: white;
-      padding: 10px 16px;
-      border-radius: 999px;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.3);
-      transition: opacity 0.25s, transform 0.25s;
-    }
+#todoList {
+  list-style: none;
+}
 
-    .notification-bar.hidden {
-      opacity: 0;
-      pointer-events: none;
-      transform: translate(-50%, 20px);
-    }
+#todoList li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid #E5E7EB;
+}
 
-    /* RESPONSIVE */
-    @media (min-width: 768px) {
-      .dashboard {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-  </style>
+.todo-text.completed {
+  text-decoration: line-through;
+  color: #9CA3AF;
+}
+
+/* BIRTHDAY */
+#birthdayInput {
+  width: 100%;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid #D1D5DB;
+  margin-bottom: 10px;
+}
+
+#saveBirthday {
+  background: #00C4B3;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+#birthdayStatus {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: #6B7280;
+}
+
+/* NOTES */
+#notesArea {
+  width: 100%;
+  min-height: 80px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid #D1D5DB;
+  resize: vertical;
+  font-size: 0.9rem;
+}
+
+/* QUICK TOGGLES */
+.toggles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.toggle-tile {
+  background: #EFF6FF;
+  border-radius: 16px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.toggle-tile.on {
+  background: #3B82F6;
+  color: white;
+}
+
+.toggle-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.toggle-status {
+  font-size: 0.8rem;
+  opacity: 0.9;
+}
+
+/* NOTIFICATION BAR */
+.notification-bar {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #00C4B3;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 999px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  transition: 0.25s;
+}
+
+.notification-bar.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 20px);
+}
+</style>
 </head>
 
 <body>
 
-  <header class="app-header">
-    <h1>Rohans Web SmartFeatures</h1>
-    <button id="themeToggle">🌓</button>
-  </header>
+<header class="app-header">
+  <h1>Rohans Web SmartFeatures</h1>
+  <button id="themeToggle">🌓</button>
+</header>
 
-  <main class="dashboard">
+<main class="dashboard">
 
-    <section class="card card-clock">
-      <h2>Clock</h2>
-      <div id="clockTime" class="clock-time"></div>
-      <div id="clockDate" class="clock-date"></div>
-    </section>
+  <!-- CLOCK WIDGET -->
+  <section class="card">
+    <h2>Clock</h2>
+    <div id="clockTime" class="clock-time"></div>
+    <div id="clockDate" class="clock-date"></div>
+  </section>
 
-    <section class="card card-calendar">
-      <h2>Calendar</h2>
-      <div id="calendarContainer"></div>
-    </section>
+  <!-- CALENDAR WIDGET -->
+  <section class="card">
+    <h2>Calendar</h2>
+    <div class="calendar-header">
+      <button id="prevMonth">&lt;</button>
+      <span id="calendarTitle"></span>
+      <button id="nextMonth">&gt;</button>
+    </div>
+    <div id="calendarGrid" class="calendar-grid"></div>
+  </section>
 
-    <section class="card card-todo">
-      <h2>To‑Do List</h2>
-      <form id="todoForm">
-        <input type="text" id="todoInput" placeholder="Add a task..." required />
-        <button type="submit">Add</button>
-      </form>
-      <ul id="todoList"></ul>
-    </section>
+  <!-- TODO WIDGET -->
+  <section class="card">
+    <h2>To‑Do List</h2>
+    <form id="todoForm">
+      <input id="todoInput" placeholder="Add a task…" required>
+      <button>Add</button>
+    </form>
+    <ul id="todoList"></ul>
+  </section>
 
-    <section class="card card-birthday">
-      <h2>Birthday</h2>
-      <label for="birthdayInput">Set your birthday:</label>
-      <input type="date" id="birthdayInput" />
-      <button id="saveBirthday">Save</button>
-      <p id="birthdayStatus"></p>
-    </section>
+  <!-- BIRTHDAY WIDGET -->
+  <section class="card">
+    <h2>Birthday Reminder</h2>
+    <input type="date" id="birthdayInput">
+    <button id="saveBirthday">Save</button>
+    <p id="birthdayStatus"></p>
+  </section>
 
-  </main>
+  <!-- NOTES WIDGET -->
+  <section class="card">
+    <h2>Quick Notes</h2>
+    <textarea id="notesArea" placeholder="Write anything you want to remember…"></textarea>
+  </section>
 
-  <div id="notificationBar" class="notification-bar hidden">
-    <span id="notificationText"></span>
-  </div>
+  <!-- QUICK TOGGLES WIDGET -->
+  <section class="card">
+    <h2>Smart Toggles</h2>
+    <div class="toggles-grid">
+      <div class="toggle-tile" data-name="Living Room Lights">
+        <span class="toggle-label">Living Room Lights</span>
+        <span class="toggle-status">Off</span>
+      </div>
+      <div class="toggle-tile" data-name="Bedroom Lights">
+        <span class="toggle-label">Bedroom Lights</span>
+        <span class="toggle-status">Off</span>
+      </div>
+      <div class="toggle-tile" data-name="Heating">
+        <span class="toggle-label">Heating</span>
+        <span class="toggle-status">Off</span>
+      </div>
+      <div class="toggle-tile" data-name="Fan">
+        <span class="toggle-label">Fan</span>
+        <span class="toggle-status">Off</span>
+      </div>
+    </div>
+  </section>
 
-  <script>
-    /* THEME */
-    const body = document.body;
-    const themeToggle = document.getElementById('themeToggle');
+</main>
 
-    themeToggle.addEventListener('click', () => {
-      body.classList.toggle('dark');
-    });
+<div id="notificationBar" class="notification-bar hidden">
+  <span id="notificationText"></span>
+</div>
 
-    /* CLOCK */
-    function updateClock() {
-      const now = new Date();
-      document.getElementById('clockTime').textContent =
-        now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      document.getElementById('clockDate').textContent =
-        now.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
+<script>
+/* CLOCK */
+function updateClock() {
+  const now = new Date();
+  document.getElementById("clockTime").textContent =
+    now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  document.getElementById("clockDate").textContent =
+    now.toLocaleDateString([], { weekday: "long", month: "long", day: "numeric" });
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+/* SIMPLE NOTIFICATION */
+function showNotification(msg) {
+  const bar = document.getElementById("notificationBar");
+  document.getElementById("notificationText").textContent = msg;
+  bar.classList.remove("hidden");
+  setTimeout(() => bar.classList.add("hidden"), 4000);
+}
+
+/* TODO LIST */
+let todos = [];
+const todoList = document.getElementById("todoList");
+
+function renderTodos() {
+  todoList.innerHTML = "";
+  todos.forEach((todo, i) => {
+    const li = document.createElement("li");
+    const text = document.createElement("span");
+    text.textContent = todo.text;
+    text.className = "todo-text" + (todo.done ? " completed" : "");
+
+    const check = document.createElement("input");
+    check.type = "checkbox";
+    check.checked = todo.done;
+    check.onchange = () => { todo.done = !todo.done; renderTodos(); };
+
+    const del = document.createElement("button");
+    del.textContent = "✕";
+    del.style.background = "none";
+    del.style.border = "none";
+    del.style.cursor = "pointer";
+    del.onclick = () => { todos.splice(i, 1); renderTodos(); };
+
+    li.append(check, text, del);
+    todoList.appendChild(li);
+  });
+}
+
+document.getElementById("todoForm").onsubmit = e => {
+  e.preventDefault();
+  const input = document.getElementById("todoInput");
+  const text = input.value.trim();
+  if (!text) return;
+  todos.push({ text, done: false });
+  input.value = "";
+  renderTodos();
+};
+
+/* BIRTHDAY */
+let birthdayDate = null;
+
+document.getElementById("saveBirthday").onclick = () => {
+  const value = document.getElementById("birthdayInput").value;
+  if (!value) return;
+  birthdayDate = new Date(value);
+  document.getElementById("birthdayStatus").textContent =
+    "Birthday set to " + birthdayDate.toLocaleDateString([], { month: "long", day: "numeric" });
+  showNotification("Birthday saved!");
+};
+
+function checkBirthdayToday() {
+  if (!birthdayDate) return;
+  const now = new Date();
+  if (
+    now.getMonth() === birthdayDate.getMonth() &&
+    now.getDate() === birthdayDate.getDate()
+  ) {
+    showNotification("🎉 Happy Birthday!");
+  }
+}
+setInterval(checkBirthdayToday, 60 * 60 * 1000);
+
+/* NOTES */
+const notesArea = document.getElementById("notesArea");
+notesArea.addEventListener("input", () => {
+  // could save to localStorage later
+});
+
+/* QUICK TOGGLES */
+document.querySelectorAll(".toggle-tile").forEach(tile => {
+  tile.addEventListener("click", () => {
+    tile.classList.toggle("on");
+    const status = tile.querySelector(".toggle-status");
+    const isOn = tile.classList.contains("on");
+    status.textContent = isOn ? "On" : "Off";
+    const name = tile.dataset.name;
+    showNotification(name + " turned " + (isOn ? "On" : "Off"));
+  });
+});
+
+/* CALENDAR */
+let currentMonth = new Date();
+
+const calendarTitle = document.getElementById("calendarTitle");
+const calendarGrid = document.getElementById("calendarGrid");
+
+function renderCalendar() {
+  const year = currentMonth.getFullYear();
+  const month = currentMonth.getMonth();
+  const firstDay = new Date(year, month, 1);
+  const lastDay = new Date(year, month + 1, 0);
+  const startDay = firstDay.getDay(); // 0-6
+  const totalDays = lastDay.getDate();
+
+  calendarTitle.textContent = currentMonth.toLocaleDateString([], {
+    month: "long",
+    year: "numeric"
+  });
+
+  calendarGrid.innerHTML = "";
+
+  const dayNames = ["S", "M", "T", "W", "T", "F", "S"];
+  dayNames.forEach(d => {
+    const div = document.createElement("div");
+    div.textContent = d;
+    div.className = "calendar-day-name";
+    calendarGrid.appendChild(div);
+  });
+
+  for (let i = 0; i < startDay; i++) {
+    const empty = document.createElement("div");
+    calendarGrid.appendChild(empty);
+  }
+
+  const today = new Date();
+  for (let d = 1; d <= totalDays; d++) {
+    const cell = document.createElement("div");
+    cell.textContent = d;
+    if (
+      d === today.getDate() &&
+      month === today.getMonth() &&
+      year === today.getFullYear()
+    ) {
+      cell.classList.add("calendar-day-today");
     }
-    updateClock();
-    setInterval(updateClock, 1000);
+    calendarGrid.appendChild(cell);
+  }
+}
 
-    /* TODO LIST */
-    const todoForm = document.getElementById('todoForm');
-    const todoInput = document.getElementById('todoInput');
-    const todoList = document.getElementById('todoList');
+document.getElementById("prevMonth").onclick = () => {
+  currentMonth.setMonth(currentMonth.getMonth() - 1);
+  renderCalendar();
+};
 
-    let todos = [];
+document.getElementById("nextMonth").onclick = () => {
+  currentMonth.setMonth(currentMonth.getMonth() + 1);
+  renderCalendar();
+};
 
-    function renderTodos() {
-      todoList.innerHTML = '';
-      todos.forEach((todo, index) => {
-        const li = document.createElement('li');
-
-        const label = document.createElement('span');
-        label.textContent = todo.text;
-        label.className = 'todo-text' + (todo.done ? ' completed' : '');
-
-        const checkbox = document.createElement('input');
-        checkbox.type = 'checkbox';
-        checkbox.checked = todo.done;
-        checkbox.addEventListener('change', () => {
-          todos[index].done = !todos[index].done;
-          renderTodos();
-        });
-
-        const removeBtn = document.createElement('button');
-        removeBtn.textContent = '✕';
-        removeBtn.style.border = 'none';
-        removeBtn.style.background = 'transparent';
-        removeBtn.style.cursor = 'pointer';
-        removeBtn.addEventListener('click', () => {
-          todos.splice(index, 1);
-          renderTodos();
-        });
-
-        li.appendChild(checkbox);
-        li.appendChild(label);
-        li.appendChild(removeBtn);
-        todoList.appendChild(li);
-      });
-    }
-
-    todoForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const text = todoInput.value.trim();
-      if (!text) return;
-      todos.push({ text, done: false });
-      renderTodos();
-      todoInput.value = '';
-    });
-
-    /* BIRTHDAY */
-    const birthdayInput = document.getElementById('birthdayInput');
-    const saveBirthdayBtn = document.getElementById('saveBirthday');
-    const birthdayStatus = document.getElementById('birthdayStatus');
-
-    function showNotification(msg) {
-      const bar = document.getElementById('notificationBar');
-      const text = document.getElementById('notificationText');
-      text.textContent = msg;
-      bar.classList.remove('hidden');
-      setTimeout(() => bar.classList.add('hidden'), 4000);
-    }
-
-    saveBirthdayBtn.addEventListener('click', () => {
-      const value = birthdayInput.value;
-      if (!value) return;
-      const date = new Date(value);
-      birthdayStatus.textContent =
-        "Your birthday is set to " +
-        date.toLocaleDateString([], { month: 'long', day: 'numeric' });
-    });
-  </script>
+renderCalendar();
+</script>
 
 </body>
 </html>
