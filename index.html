@@ -4,16 +4,194 @@
   <meta charset="UTF-8" />
   <title>Rohans Web SmartFeatures</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="manifest" href="manifest.json" />
+
+  <style>
+    /* RESET */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* BASE */
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f3f4f6;
+      color: #111827;
+    }
+
+    /* HEADER */
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      background: #f3f4f6;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .app-header h1 {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    #themeToggle {
+      border: none;
+      background: white;
+      border-radius: 999px;
+      padding: 6px 12px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+      cursor: pointer;
+    }
+
+    /* DASHBOARD */
+    .dashboard {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding: 16px;
+    }
+
+    /* CARD */
+    .card {
+      background: white;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
+
+    .card h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    /* CLOCK */
+    .clock-time {
+      font-size: 2.4rem;
+      font-weight: 600;
+    }
+
+    .clock-date {
+      margin-top: 4px;
+      color: #6b7280;
+    }
+
+    /* TODO */
+    #todoForm {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    #todoInput {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      font-size: 0.9rem;
+    }
+
+    #todoForm button {
+      border: none;
+      background: #3b82f6;
+      color: white;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    #todoList {
+      list-style: none;
+    }
+
+    #todoList li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .todo-text.completed {
+      text-decoration: line-through;
+      color: #9ca3af;
+    }
+
+    /* BIRTHDAY */
+    .card-birthday label {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 4px;
+      color: #6b7280;
+    }
+
+    #birthdayInput {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid #d1d5db;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    #saveBirthday {
+      border: none;
+      background: #00c4b3;
+      color: white;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    #birthdayStatus {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: #6b7280;
+    }
+
+    /* NOTIFICATION BAR */
+    .notification-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #00c4b3;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.3);
+      transition: opacity 0.25s, transform 0.25s;
+    }
+
+    .notification-bar.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 20px);
+    }
+
+    /* RESPONSIVE */
+    @media (min-width: 768px) {
+      .dashboard {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
 </head>
+
 <body>
+
   <header class="app-header">
     <h1>Rohans Web SmartFeatures</h1>
-    <button id="themeToggle" aria-label="Toggle theme">🌓</button>
+    <button id="themeToggle">🌓</button>
   </header>
 
   <main class="dashboard">
+
     <section class="card card-clock">
       <h2>Clock</h2>
       <div id="clockTime" class="clock-time"></div>
@@ -41,16 +219,105 @@
       <button id="saveBirthday">Save</button>
       <p id="birthdayStatus"></p>
     </section>
+
   </main>
 
   <div id="notificationBar" class="notification-bar hidden">
     <span id="notificationText"></span>
   </div>
 
-  <script src="js/app.js"></script>
-  <script src="js/clock.js"></script>
-  <script src="js/todo.js"></script>
-  <script src="js/birthday.js"></script>
-  <script src="js/calendar.js"></script>
+  <script>
+    /* THEME */
+    const body = document.body;
+    const themeToggle = document.getElementById('themeToggle');
+
+    themeToggle.addEventListener('click', () => {
+      body.classList.toggle('dark');
+    });
+
+    /* CLOCK */
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('clockTime').textContent =
+        now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      document.getElementById('clockDate').textContent =
+        now.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    /* TODO LIST */
+    const todoForm = document.getElementById('todoForm');
+    const todoInput = document.getElementById('todoInput');
+    const todoList = document.getElementById('todoList');
+
+    let todos = [];
+
+    function renderTodos() {
+      todoList.innerHTML = '';
+      todos.forEach((todo, index) => {
+        const li = document.createElement('li');
+
+        const label = document.createElement('span');
+        label.textContent = todo.text;
+        label.className = 'todo-text' + (todo.done ? ' completed' : '');
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = todo.done;
+        checkbox.addEventListener('change', () => {
+          todos[index].done = !todos[index].done;
+          renderTodos();
+        });
+
+        const removeBtn = document.createElement('button');
+        removeBtn.textContent = '✕';
+        removeBtn.style.border = 'none';
+        removeBtn.style.background = 'transparent';
+        removeBtn.style.cursor = 'pointer';
+        removeBtn.addEventListener('click', () => {
+          todos.splice(index, 1);
+          renderTodos();
+        });
+
+        li.appendChild(checkbox);
+        li.appendChild(label);
+        li.appendChild(removeBtn);
+        todoList.appendChild(li);
+      });
+    }
+
+    todoForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = todoInput.value.trim();
+      if (!text) return;
+      todos.push({ text, done: false });
+      renderTodos();
+      todoInput.value = '';
+    });
+
+    /* BIRTHDAY */
+    const birthdayInput = document.getElementById('birthdayInput');
+    const saveBirthdayBtn = document.getElementById('saveBirthday');
+    const birthdayStatus = document.getElementById('birthdayStatus');
+
+    function showNotification(msg) {
+      const bar = document.getElementById('notificationBar');
+      const text = document.getElementById('notificationText');
+      text.textContent = msg;
+      bar.classList.remove('hidden');
+      setTimeout(() => bar.classList.add('hidden'), 4000);
+    }
+
+    saveBirthdayBtn.addEventListener('click', () => {
+      const value = birthdayInput.value;
+      if (!value) return;
+      const date = new Date(value);
+      birthdayStatus.textContent =
+        "Your birthday is set to " +
+        date.toLocaleDateString([], { month: 'long', day: 'numeric' });
+    });
+  </script>
+
 </body>
 </html>
